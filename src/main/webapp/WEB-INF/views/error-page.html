@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lỗi hệ thống</title>
+</head>
+<body>
+<h2>Đã xảy ra lỗi</h2>
+<p style="color:red;" th:text="${errorMessage}"></p>
+<a th:href="@{/combo}">Quay lại form</a>
+</body>
+</html>

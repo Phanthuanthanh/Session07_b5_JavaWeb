@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Siêu Combo</title>
+</head>
+<body>
+<h2>Form Siêu Combo</h2>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+<p th:if="${success}" th:text="${success}" style="color:green;"></p>
+
+<form th:action="@{/combo}" method="post" enctype="multipart/form-data">
+    <label>Tên combo:</label>
+    <input type="text" name="name" required>
+    <br><br>
+
+    <label>Chọn món ăn (ít nhất 2 món):</label><br>
+    <div th:each="item : ${menuItems}">
+        <label>
+            <input type="checkbox" name="itemList" th:value="${item}"> <span th:text="${item}"></span>
+        </label>
+    </div>
+
+    <br>
+    <label>Banner (tối đa 10MB):</label>
+    <input type="file" name="banner">
+    <br><br>
+
+    <button type="submit">Tạo Siêu Combo</button>
+</form>
+
+<hr>
+<h3>Danh sách combo</h3>
+<div th:if="${#lists.isEmpty(comboList)}">Chưa có combo nào.</div>
+<div th:each="combo : ${comboList}">
+    <p>
+        <strong th:text="${combo.name}"></strong><br>
+        Món: <span th:text="${combo.itemList}"></span><br>
+        Banner: <span th:text="${combo.bannerFileName}"></span>
+    </p>
+</div>
+</body>
+</html>
